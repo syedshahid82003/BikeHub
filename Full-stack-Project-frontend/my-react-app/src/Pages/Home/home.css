@@ -1,0 +1,2096 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.home {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: #ffffff;
+    color: #111111;
+}
+
+
+/* =========================================================
+   HERO SECTION
+========================================================= */
+
+.hero {
+    width: 100%;
+    min-height: 680px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    background-image:
+        url("/home page1.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.92) 0%,
+            rgba(0, 0, 0, 0.78) 40%,
+            rgba(0, 0, 0, 0.42) 70%,
+            rgba(0, 0, 0, 0.15) 100%
+        );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+    max-width: 1250px;
+
+    margin: auto;
+
+    padding-top: 40px;
+}
+
+.hero-small-title {
+    display: block;
+
+    margin-bottom: 15px;
+
+    color: #ff3025;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    max-width: 700px;
+
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 62px;
+    line-height: 1.05;
+
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: #ff3025;
+}
+
+.hero-description {
+    max-width: 520px;
+
+    margin: 25px 0;
+
+    color: #eeeeee;
+
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   HERO BUTTONS
+========================================================= */
+
+.hero-buttons {
+    display: flex;
+
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+.hero-buttons button {
+    padding: 14px 28px;
+
+    border-radius: 6px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.rent-btn {
+    background: #ff3025;
+
+    border: 1px solid #ff3025;
+
+    color: #ffffff;
+}
+
+.rent-btn:hover {
+    background: #d92319;
+
+    border-color: #d92319;
+
+    transform: translateY(-2px);
+}
+
+.buy-btn {
+    background: transparent;
+
+    border: 1px solid #ffffff;
+
+    color: #ffffff;
+}
+
+.buy-btn:hover {
+    background: #ffffff;
+
+    color: #111111;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   HERO SEARCH / BOOKING BOX
+========================================================= */
+
+.search-box {
+    width: min(900px, 100%);
+
+    min-height: 86px;
+
+    margin-top: 38px;
+
+    display: flex;
+    align-items: stretch;
+
+    background: rgba(255, 255, 255, 0.97);
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.35);
+
+    backdrop-filter: blur(12px);
+
+    transition: 0.3s ease;
+}
+
+.search-box:hover {
+    box-shadow:
+        0 22px 55px rgba(0, 0, 0, 0.42);
+}
+
+
+/* =========================================================
+   SEARCH ITEM
+========================================================= */
+
+.search-item {
+    flex: 1;
+
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 15px 20px;
+
+    background: #ffffff;
+
+    color: #222222;
+
+    border-right: 1px solid #e5e5e5;
+
+    transition: 0.25s ease;
+}
+
+.search-item:hover {
+    background: #fafafa;
+}
+
+
+/* SEARCH ICON */
+
+.search-item > span:first-child {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #fff0ee;
+
+    color: #ff3025;
+
+    font-size: 20px;
+}
+
+
+/* SEARCH LABEL */
+
+.search-item small {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #888888;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+    text-transform: uppercase;
+}
+
+.search-item p {
+    margin: 0;
+
+    color: #222222;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   SEARCH INPUT
+========================================================= */
+
+.search-input {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.search-input input {
+    width: 100%;
+
+    margin-top: 4px;
+
+    padding: 0;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #222222;
+
+    font-size: 14px;
+
+    font-weight: 500;
+}
+
+.search-input input::placeholder {
+    color: #999999;
+}
+
+.search-input input:focus {
+    color: #111111;
+}
+
+
+/* =========================================================
+   SEARCH BUTTON
+========================================================= */
+
+.search-button {
+    width: 90px;
+
+    min-width: 90px;
+
+    height: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+
+    background: #ff3025;
+
+    color: #ffffff;
+
+    font-size: 21px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.search-button:hover {
+    background: #d92319;
+}
+
+
+/* =========================================================
+   SECTIONS
+========================================================= */
+
+.popular-section,
+.why-section,
+.featured-section,
+.how-section,
+.reviews-section {
+    width: 92%;
+    max-width: 1300px;
+
+    margin: auto;
+
+    padding: 75px 0;
+}
+
+
+/* =========================================================
+   SECTION HEADINGS
+========================================================= */
+
+.section-heading {
+    position: relative;
+
+    text-align: center;
+
+    margin-bottom: 40px;
+}
+
+.section-heading h2,
+.section-title h2 {
+    color: #111111;
+
+    font-size: 32px;
+
+    font-weight: 800;
+}
+
+.section-heading span,
+.section-title span {
+    display: block;
+
+    width: 50px;
+    height: 3px;
+
+    margin: 12px auto;
+
+    background: #ff3025;
+}
+
+.section-heading p {
+    margin-top: 8px;
+
+    color: #777777;
+
+    font-size: 14px;
+}
+
+.section-heading button {
+    position: absolute;
+
+    right: 0;
+    top: 5px;
+
+    padding: 8px 14px;
+
+    background: transparent;
+
+    border: none;
+
+    color: #111111;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.section-heading button:hover {
+    color: #ff3025;
+}
+
+
+/* =========================================================
+   POPULAR BIKES
+========================================================= */
+
+.popular-bikes {
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+.home .bike-card {
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e5e5;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.05);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.home .bike-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================================
+   BIKE IMAGE
+========================================================= */
+
+.home .bike-image {
+    width: 100%;
+    height: 175px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+
+    background: #fafafa;
+
+    overflow: hidden;
+}
+
+.home .bike-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    transition: 0.4s ease;
+}
+
+.home .bike-card:hover .bike-image img {
+    transform: scale(1.06);
+}
+
+
+/* =========================================================
+   BIKE INFO
+========================================================= */
+
+.home .bike-info {
+    padding: 14px;
+}
+
+.home .bike-info h3 {
+    margin: 0 0 6px;
+
+    color: #111111;
+
+    font-size: 15px;
+
+    font-weight: 700;
+}
+
+.home .bike-info > p {
+    margin: 0 0 12px;
+
+    color: #777777;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   BIKE PRICE
+========================================================= */
+
+.home .bike-price {
+    display: flex;
+    align-items: center;
+
+    gap: 4px;
+}
+
+.home .bike-price strong {
+    color: #111111;
+
+    font-size: 16px;
+}
+
+.home .bike-price span {
+    color: #777777;
+
+    font-size: 11px;
+}
+
+.home .bike-price .rating {
+    margin-left: auto;
+
+    color: #ff7200;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   BIKE BUTTON
+========================================================= */
+
+.home .bike-info button {
+    width: 100%;
+
+    margin-top: 13px;
+
+    padding: 9px;
+
+    background: #ffffff;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 5px;
+
+    color: #222222;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.home .bike-info button:hover {
+    background: #ff3025;
+
+    border-color: #ff3025;
+
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   RENT / BUY SECTION
+========================================================= */
+
+.rent-buy-section {
+    width: 92%;
+    max-width: 1300px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+.rent-card,
+.buy-card {
+    min-height: 300px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    background-size: cover;
+    background-position: center;
+
+    transition: 0.3s ease;
+}
+
+.rent-card:hover,
+.buy-card:hover {
+    transform: translateY(-4px);
+}
+
+
+/* RENT CARD */
+
+.rent-card {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.88),
+            rgba(0, 0, 0, 0.25)
+        ),
+        url("/home page 2.jpg");
+}
+
+
+/* BUY CARD */
+
+.buy-card {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.88),
+            rgba(0, 0, 0, 0.25)
+        ),
+        url("/home page4.jpg");
+}
+
+
+/* =========================================================
+   RENT / BUY CONTENT
+========================================================= */
+
+.card-content {
+    position: relative;
+    z-index: 2;
+
+    width: 60%;
+
+    padding: 40px;
+
+    color: #ffffff;
+}
+
+.card-content > p:first-child {
+    margin-bottom: 8px;
+
+    color: #ff3025;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+.card-content h2 {
+    margin: 8px 0;
+
+    color: #ffffff;
+
+    font-size: 31px;
+
+    font-weight: 800;
+}
+
+.card-content > span {
+    display: block;
+
+    width: 42px;
+    height: 3px;
+
+    margin-bottom: 16px;
+
+    background: #ff3025;
+}
+
+.card-description {
+    margin-bottom: 20px;
+
+    color: #eeeeee;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+.card-content button {
+    padding: 12px 19px;
+
+    background: #ff3025;
+
+    border: none;
+
+    border-radius: 5px;
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.card-content button:hover {
+    background: #d92319;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   WHY CHOOSE US
+========================================================= */
+
+.section-title {
+    text-align: center;
+
+    margin-bottom: 45px;
+}
+
+.section-title p {
+    margin-top: 12px;
+
+    color: #777777;
+
+    font-size: 14px;
+}
+
+.why-container {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 30px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+}
+
+.feature-icon {
+    width: 62px;
+    min-width: 62px;
+
+    height: 62px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #fff0ef;
+
+    color: #ff3025;
+
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.feature h3 {
+    margin: 0 0 6px;
+
+    color: #111111;
+
+    font-size: 16px;
+}
+
+.feature p {
+    margin: 0;
+
+    color: #777777;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   ALL PRODUCTS
+========================================================= */
+
+.all-products-wrapper {
+    width: 100%;
+
+    margin-top: 30px;
+}
+
+
+/* =========================================================
+   HOW IT WORKS
+========================================================= */
+
+.how-section {
+    width: 100%;
+    max-width: none;
+
+    padding-left: 5%;
+    padding-right: 5%;
+
+    background: #fafafa;
+}
+
+.steps {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.step {
+    max-width: 220px;
+
+    text-align: center;
+}
+
+.step-icon {
+    width: 72px;
+    height: 72px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #ff3025;
+
+    border-radius: 50%;
+
+    color: #ff3025;
+
+    font-size: 28px;
+}
+
+.step-number {
+    margin-top: 10px;
+
+    color: #ff3025;
+
+    font-size: 19px;
+
+    font-weight: 800;
+}
+
+.step h3 {
+    margin: 6px 0;
+
+    color: #111111;
+
+    font-size: 16px;
+}
+
+.step p {
+    color: #777777;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+.step-line {
+    width: 100px;
+
+    margin: 0 20px;
+
+    border-top: 2px dashed #cccccc;
+}
+
+
+/* =========================================================
+   REVIEWS
+========================================================= */
+
+.reviews {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+.review {
+    padding: 28px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e5e5;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.05);
+
+    transition: 0.3s ease;
+}
+
+.review:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.09);
+}
+
+.quote {
+    color: #ff3025;
+
+    font-size: 35px;
+
+    font-weight: 800;
+}
+
+.review > p {
+    min-height: 75px;
+
+    margin: 5px 0 20px;
+
+    color: #555555;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+.review-user {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.user-avatar {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #222222;
+
+    color: #ffffff;
+
+    font-weight: 700;
+}
+
+.review-user h4 {
+    margin: 0;
+
+    color: #111111;
+
+    font-size: 14px;
+}
+
+.stars {
+    margin-top: 4px;
+
+    color: #ff3025;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.cta {
+    width: 92%;
+    max-width: 1300px;
+
+    min-height: 190px;
+
+    margin: 0 auto 70px;
+
+    padding: 40px 50px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.9),
+            rgba(0, 0, 0, 0.4)
+        ),
+        url("/home page3.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    color: #ffffff;
+}
+
+.cta h2 {
+    margin-bottom: 8px;
+
+    color: #ffffff;
+
+    font-size: 30px;
+}
+
+.cta p {
+    color: #dddddd;
+
+    font-size: 14px;
+}
+
+.cta button {
+    padding: 14px 25px;
+
+    background: #ff3025;
+
+    border: none;
+
+    border-radius: 5px;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.cta button:hover {
+    background: #d92319;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+    width: 100%;
+
+    background: #111111;
+
+    color: #ffffff;
+}
+
+.footer-container {
+    width: 92%;
+    max-width: 1300px;
+
+    margin: auto;
+
+    padding: 60px 0 40px;
+
+    display: grid;
+
+    grid-template-columns:
+        1.5fr 1fr 1fr 1fr 1.2fr;
+
+    gap: 40px;
+}
+
+.footer h2 {
+    margin: 0;
+
+    color: #ffffff;
+}
+
+.footer h2 span {
+    color: #ff3025;
+}
+
+.footer-about small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #888888;
+}
+
+.footer-about p {
+    max-width: 260px;
+
+    margin-top: 15px;
+
+    color: #aaaaaa;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+.footer h3 {
+    margin: 0 0 20px;
+
+    color: #ffffff;
+
+    font-size: 15px;
+}
+
+.footer a {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: #aaaaaa;
+
+    font-size: 14px;
+
+    text-decoration: none;
+
+    transition: 0.25s ease;
+}
+
+.footer a:hover {
+    color: #ff3025;
+}
+
+.footer p {
+    color: #aaaaaa;
+
+    font-size: 14px;
+}
+
+.socials {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.socials span {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #222222;
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.socials span:hover {
+    background: #ff3025;
+
+    transform: translateY(-2px);
+}
+
+.copyright {
+    padding: 20px;
+
+    border-top: 1px solid #333333;
+
+    color: #777777;
+
+    font-size: 13px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   LARGE TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .hero h1 {
+        font-size: 54px;
+    }
+
+    .popular-bikes {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .why-container {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-container {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .search-box {
+        width: 800px;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .hero {
+        min-height: 700px;
+    }
+
+    .hero-content {
+        width: 90%;
+    }
+
+    .search-box {
+        width: 100%;
+        max-width: 760px;
+    }
+
+    .search-item {
+        padding: 14px;
+        gap: 8px;
+    }
+
+    .search-item > span:first-child {
+        width: 38px;
+        height: 38px;
+
+        font-size: 18px;
+    }
+
+    .search-item small {
+        font-size: 9px;
+    }
+
+    .search-item p,
+    .search-input input {
+        font-size: 13px;
+    }
+
+    .search-button {
+        width: 75px;
+        min-width: 75px;
+    }
+
+    .rent-buy-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   MOBILE TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 760px;
+
+        align-items: flex-start;
+    }
+
+    .hero-content {
+        padding-top: 90px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-buttons {
+        width: 230px;
+
+        flex-direction: column;
+    }
+
+    .search-box {
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+
+        min-height: auto;
+
+        margin-top: 30px;
+
+        border-radius: 12px;
+    }
+
+    .search-item {
+        width: 100%;
+
+        min-height: 70px;
+
+        border-right: none;
+
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+    .search-button {
+        width: 100%;
+        min-width: 100%;
+
+        height: 58px;
+    }
+
+    .popular-section,
+    .why-section,
+    .featured-section,
+    .how-section,
+    .reviews-section {
+        width: 90%;
+
+        padding: 60px 0;
+    }
+
+    .section-heading h2,
+    .section-title h2 {
+        font-size: 28px;
+    }
+
+    .section-heading button {
+        position: static;
+
+        margin-top: 15px;
+    }
+
+    .popular-bikes {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .why-container {
+        grid-template-columns: 1fr;
+    }
+
+    .steps {
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+    .step-line {
+        width: 2px;
+        height: 50px;
+
+        margin: 0;
+
+        border-top: none;
+
+        border-left: 2px dashed #cccccc;
+    }
+
+    .reviews {
+        grid-template-columns: 1fr;
+    }
+
+    .cta {
+        width: 90%;
+
+        padding: 35px;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .hero {
+        min-height: 790px;
+    }
+
+    .hero-content {
+        width: 92%;
+
+        padding-top: 75px;
+    }
+
+    .hero-small-title {
+        font-size: 11px;
+
+        letter-spacing: 3px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero-description {
+        max-width: 100%;
+
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        width: 100%;
+    }
+
+    .hero-buttons button {
+        width: 100%;
+    }
+
+    .search-box {
+        margin-top: 25px;
+    }
+
+    .search-item {
+        padding: 12px 15px;
+    }
+
+    .search-item > span:first-child {
+        width: 38px;
+        height: 38px;
+    }
+
+    .search-button {
+        height: 55px;
+    }
+
+    .popular-bikes {
+        grid-template-columns: 1fr;
+    }
+
+    .popular-section,
+    .why-section,
+    .featured-section,
+    .how-section,
+    .reviews-section {
+        width: 92%;
+
+        padding: 50px 0;
+    }
+
+    .section-heading h2,
+    .section-title h2 {
+        font-size: 24px;
+    }
+
+    .bike-image {
+        height: 200px;
+    }
+
+    .rent-buy-section {
+        width: 92%;
+    }
+
+    .rent-card,
+    .buy-card {
+        min-height: 320px;
+    }
+
+    .card-content {
+        width: 100%;
+
+        padding: 30px;
+    }
+
+    .card-content h2 {
+        font-size: 27px;
+    }
+
+    .cta {
+        width: 92%;
+
+        padding: 30px;
+
+        margin-bottom: 50px;
+    }
+
+    .cta h2 {
+        font-size: 24px;
+    }
+
+    .footer-container {
+        width: 88%;
+
+        padding: 45px 0 30px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .hero-content {
+        padding-top: 65px;
+    }
+
+    .search-item {
+        padding: 11px;
+    }
+
+    .bike-info {
+        padding: 13px;
+    }
+
+    .card-content {
+        padding: 25px;
+    }
+}
+
+/* ================= HOME SEARCH BOX ================= */
+.home-search-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0;
+    max-width: 900px;
+    margin: -28px auto 0 auto;
+    position: relative;
+    z-index: 10;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+.home-search-box .search-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 160px;
+    padding: 16px 20px;
+    border-right: 1px solid #f0f0f0;
+    cursor: pointer;
+}
+
+.home-search-box .search-item:hover {
+    background: #f9fafb;
+}
+
+.home-search-box .search-item small {
+    display: block;
+    font-size: 11px;
+    color: #9ca3af;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.home-search-box .search-item p {
+    margin: 2px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.home-search-box .search-item input {
+    border: none;
+    outline: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+    width: 100%;
+    background: transparent;
+}
+
+.home-search-box .search-item input::placeholder {
+    color: #9ca3af;
+    font-weight: 400;
+}
+
+.home-search-box .search-button {
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    padding: 0 28px;
+    height: 100%;
+    min-height: 60px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+
+.home-search-box .search-button:hover {
+    background: #4338ca;
+}
+
+/* ================= CAROUSEL ================= */
+.carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.carousel-btn {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    font-size: 24px;
+    cursor: pointer;
+    color: #111827;
+    transition: all 0.2s;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-btn:hover {
+    background: #4f46e5;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(79,70,229,0.3);
+}
+
+.popular-bikes {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    flex: 1;
+    padding: 8px 4px 16px;
+}
+
+.popular-bikes::-webkit-scrollbar {
+    display: none;
+}
+
+/* ================= BIKE CARD (HOME) ================= */
+.home .bike-card {
+    flex-shrink: 0;
+    width: 280px;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.home .bike-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+}
+
+.home .bike-image {
+    position: relative;
+    height: 190px;
+    overflow: hidden;
+}
+
+.home .bike-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.home .bike-card:hover .bike-image img {
+    transform: scale(1.06);
+}
+
+.home .bike-availability {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 9999px;
+}
+
+.home .bike-info {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.home .bike-type {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #4f46e5;
+    margin: 0 0 4px;
+}
+
+.home .bike-info h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.home .bike-loc {
+    font-size: 12px;
+    color: #9ca3af;
+    margin: 0 0 10px;
+}
+
+.home .bike-price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 12px;
+    margin-top: auto;
+}
+
+.home .bike-price strong {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.home .bike-price span {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.home .bike-price .rating {
+    margin-left: auto;
+    font-size: 13px;
+    color: #f59e0b;
+    font-weight: 600;
+}
+
+.home .bike-info button {
+    width: 100%;
+    padding: 9px;
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.home .bike-info button:hover {
+    background: #4338ca;
+}
+
+/* ================= CAROUSEL TRACK ================= */
+/* ================= CAROUSEL TRACK ================= */
+.carousel-track-outer {
+    flex: 1;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.carousel-track-outer::-webkit-scrollbar {
+    display: none;
+}
+
+.popular-bikes {
+    display: flex;
+    gap: 20px;
+    padding: 8px 4px 16px;
+}
+
+.carousel-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.carousel-btn:disabled:hover {
+    background: #fff;
+    color: #111827;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+/* Fix image not stretching */
+.home .bike-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.home-search-box .search-item select {
+    border: none;
+    outline: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+    background: transparent;
+    cursor: pointer;
+    width: 100%;
+    appearance: none;
+    padding: 0;
+}
+
+/* ── Carousel fix ── */
+.carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+}
+
+.carousel-track-outer {
+    flex: 1;
+    overflow-x: scroll;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.carousel-track-outer::-webkit-scrollbar {
+    display: none;
+}
+
+.popular-bikes {
+    display: flex;
+    gap: 20px;
+    padding: 8px 4px 16px;
+    width: max-content;
+}
+
+/* ── Medium card size ── */
+.home .bike-card {
+    flex-shrink: 0;
+    width: 240px;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.home .bike-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.13);
+}
+
+.home .bike-image {
+    position: relative;
+    height: 160px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.home .bike-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.4s;
+}
+
+.home .bike-card:hover .bike-image img {
+    transform: scale(1.05);
+}
+
+.home .bike-info {
+    padding: 12px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.home .bike-type {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #4f46e5;
+    margin: 0 0 3px;
+}
+
+.home .bike-info h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.home .bike-loc {
+    font-size: 11px;
+    color: #9ca3af;
+    margin: 0 0 8px;
+}
+
+.home .bike-price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid #f3f4f6;
+    margin-bottom: 10px;
+}
+
+.home .bike-price strong {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.home .bike-price span {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.home .bike-price .rating {
+    margin-left: auto;
+    font-size: 12px;
+    color: #f59e0b;
+    font-weight: 600;
+}
+
+.home .bike-info button {
+    width: 100%;
+    height: 36px;
+    padding: 0;
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+
+.home .bike-info button:hover {
+    background: #4338ca;
+}
+
+.carousel-btn {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    font-size: 22px;
+    cursor: pointer;
+    color: #111827;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.carousel-btn:hover {
+    background: #4f46e5;
+    color: #fff;
+}
+
+.carousel-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ── Smaller card override ── */
+.home .bike-card {
+    width: 180px;
+}
+
+.home .bike-image {
+    height: 120px;
+}
+
+.home .bike-info {
+    padding: 10px 12px 12px;
+}
+
+.home .bike-info h3 {
+    font-size: 13px;
+}
+
+.home .bike-price strong {
+    font-size: 14px;
+}
+
+.home .bike-info button {
+    height: 32px;
+    font-size: 12px;
+}

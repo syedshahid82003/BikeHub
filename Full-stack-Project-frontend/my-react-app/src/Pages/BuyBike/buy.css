@@ -1,0 +1,1116 @@
+/* =====================================================
+   BUY BIKE PAGE
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+.buybike-page {
+    width: 100%;
+    min-height: 100vh;
+    background: #f6f7f9;
+    padding: 35px 4%;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111;
+}
+/* =====================================================
+   BUY BIKE HERO
+===================================================== */
+
+.buybike-hero {
+    width: 100%;
+    max-width: 1400px;
+    min-height: 360px;
+
+    margin: 0 auto 35px;
+
+    position: relative;
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.92) 0%,
+            rgba(0, 0, 0, 0.72) 45%,
+            rgba(0, 0, 0, 0.25) 100%
+        ),
+        url("/home page5.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+
+/* HERO CONTENT */
+
+.buybike-hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 55%;
+
+    padding: 50px;
+    color: white;
+}
+
+
+/* SMALL TITLE */
+
+.buybike-hero-content > span {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: #ff3025;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+}
+
+
+/* MAIN TITLE */
+
+.buybike-hero-content h1 {
+    margin: 0;
+
+    font-size: 48px;
+    line-height: 1.1;
+
+    font-weight: 800;
+}
+
+.buybike-hero-content h1 strong {
+    color: #ff3025;
+}
+
+
+/* DESCRIPTION */
+
+.buybike-hero-content p {
+    max-width: 500px;
+
+    margin: 18px 0 28px;
+
+    color: #e5e5e5;
+
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   HERO STATS
+===================================================== */
+
+.buybike-hero-stats {
+    display: flex;
+
+    align-items: center;
+
+    gap: 35px;
+}
+
+.buybike-hero-stats div {
+    display: flex;
+    flex-direction: column;
+}
+
+.buybike-hero-stats strong {
+    font-size: 22px;
+
+    color: white;
+}
+
+.buybike-hero-stats small {
+    margin-top: 4px;
+
+    color: #aaa;
+
+    font-size: 11px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+}
+
+
+/* =====================================================
+   RED ACCENT
+===================================================== */
+
+.buybike-hero::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 150px;
+    height: 4px;
+
+    background: #ff3025;
+
+    z-index: 3;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .buybike-hero {
+        min-height: 350px;
+
+        background-position: center;
+    }
+
+    .buybike-hero-content {
+        width: 70%;
+
+        padding: 40px;
+    }
+
+    .buybike-hero-content h1 {
+        font-size: 40px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .buybike-hero {
+        min-height: 420px;
+
+        border-radius: 12px;
+
+        background:
+            linear-gradient(
+                rgba(0, 0, 0, 0.78),
+                rgba(0, 0, 0, 0.65)
+            ),
+            url("/home page3.jpg");
+
+        background-size: cover;
+        background-position: center;
+    }
+
+    .buybike-hero-content {
+        width: 100%;
+
+        padding: 30px 25px;
+    }
+
+    .buybike-hero-content h1 {
+        font-size: 34px;
+    }
+
+    .buybike-hero-content p {
+        font-size: 14px;
+    }
+
+    .buybike-hero-stats {
+        gap: 22px;
+    }
+
+    .buybike-hero-stats strong {
+        font-size: 18px;
+    }
+}
+
+
+@media (max-width: 400px) {
+
+    .buybike-hero {
+        min-height: 450px;
+    }
+
+    .buybike-hero-content {
+        padding: 25px 20px;
+    }
+
+    .buybike-hero-content h1 {
+        font-size: 30px;
+    }
+
+    .buybike-hero-stats {
+        gap: 15px;
+    }
+}
+
+/* =====================================================
+   FILTER BAR
+===================================================== */
+
+.buybike-filter-bar {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto 35px;
+
+    padding: 20px;
+
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.2fr;
+    gap: 18px;
+    align-items: center;
+
+    background: #ffffff;
+
+    border: 1px solid #e8e8e8;
+    border-radius: 14px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+
+/* SEARCH */
+
+.buybike-search {
+    width: 100%;
+    height: 55px;
+
+    padding: 0 18px;
+
+    border: 1px solid #ddd;
+    border-radius: 9px;
+
+    background: #fafafa;
+
+    font-size: 15px;
+    color: #222;
+
+    outline: none;
+
+    transition: 0.25s ease;
+}
+
+.buybike-search::placeholder {
+    color: #999;
+}
+
+.buybike-search:focus {
+    background: #fff;
+    border-color: #ff3025;
+
+    box-shadow:
+        0 0 0 3px rgba(255, 48, 37, 0.10);
+}
+
+
+/* CATEGORY */
+
+.buybike-select {
+    width: 100%;
+    height: 55px;
+
+    padding: 0 16px;
+
+    border: 1px solid #ddd;
+    border-radius: 9px;
+
+    background: #fafafa;
+
+    color: #333;
+
+    font-size: 15px;
+
+    outline: none;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.buybike-select:focus {
+    background: white;
+    border-color: #ff3025;
+
+    box-shadow:
+        0 0 0 3px rgba(255, 48, 37, 0.10);
+}
+
+
+/* =====================================================
+   PRICE RANGE
+===================================================== */
+
+.buybike-range-wrap {
+    min-height: 55px;
+
+    padding: 10px 16px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background: #fafafa;
+
+    border: 1px solid #ddd;
+    border-radius: 9px;
+}
+
+.buybike-range-label {
+    margin: 0 0 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    color: #333;
+}
+
+.buybike-range {
+    width: 100%;
+    height: 5px;
+
+    appearance: none;
+
+    background: #ddd;
+
+    border-radius: 20px;
+
+    outline: none;
+    cursor: pointer;
+}
+
+
+/* Chrome / Edge */
+
+.buybike-range::-webkit-slider-thumb {
+    appearance: none;
+
+    width: 17px;
+    height: 17px;
+
+    border-radius: 50%;
+
+    background: #ff3025;
+
+    border: 3px solid white;
+
+    box-shadow: 0 0 0 1px #ff3025;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.buybike-range::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+
+/* Firefox */
+
+.buybike-range::-moz-range-thumb {
+    width: 17px;
+    height: 17px;
+
+    border-radius: 50%;
+
+    background: #ff3025;
+
+    border: 3px solid white;
+
+    box-shadow: 0 0 0 1px #ff3025;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   GRID
+===================================================== */
+
+.buybike-grid {
+    width: 100%;
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 28px;
+}
+
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.buybike-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: #fff;
+
+    border: 1px solid #e7e7e7;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.06);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.buybike-card:hover {
+    transform: translateY(-8px);
+
+    border-color: #ddd;
+
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.13);
+}
+
+
+/* =====================================================
+   IMAGE
+===================================================== */
+
+.buybike-image {
+    width: 100%;
+    height: 245px;
+
+    display: block;
+
+    object-fit: cover;
+    object-position: center;
+
+    background: #f1f1f1;
+
+    transition: transform 0.5s ease;
+}
+
+.buybike-card:hover .buybike-image {
+    transform: scale(1.05);
+}
+
+
+/* Image wrapper effect */
+
+.buybike-card {
+    isolation: isolate;
+}
+
+
+/* =====================================================
+   CARD BODY
+===================================================== */
+
+.buybike-body {
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.buybike-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    margin-bottom: 7px;
+}
+
+.buybike-name {
+    margin: 0;
+
+    font-size: 20px;
+    line-height: 1.25;
+
+    font-weight: 700;
+
+    color: #171717;
+}
+
+.buybike-category {
+    flex-shrink: 0;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    background: #fff0ee;
+
+    color: #ff3025;
+
+    border: 1px solid #ffd8d3;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   BRAND
+===================================================== */
+
+.buybike-brand {
+    margin: 0 0 16px;
+
+    color: #777;
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   SPECS
+===================================================== */
+
+.buybike-specs {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin-bottom: 13px;
+}
+
+.buybike-specs span {
+    padding: 7px 9px;
+
+    border-radius: 7px;
+
+    background: #f6f6f6;
+
+    border: 1px solid #ededed;
+
+    color: #555;
+
+    font-size: 11px;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   META
+===================================================== */
+
+.buybike-meta {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 12px 0;
+
+    margin-bottom: 5px;
+
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+
+    color: #666;
+
+    font-size: 12px;
+}
+
+.buybike-meta span:first-child {
+    color: #e68a00;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   FEATURES
+===================================================== */
+
+.buybike-features-row {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    margin-top: 12px;
+    margin-bottom: 10px;
+}
+
+.buybike-feature-tag {
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    background: #f5f5f5;
+
+    color: #555;
+
+    border: 1px solid #e8e8e8;
+
+    font-size: 10px;
+
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   BADGES
+===================================================== */
+
+.buybike-badges {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    margin-bottom: 12px;
+}
+
+.buybike-badge {
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    background: #effaf3;
+
+    border: 1px solid #ccebd5;
+
+    color: #16803c;
+
+    font-size: 10px;
+
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   PRICE
+===================================================== */
+
+.buybike-price-row {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: flex-end;
+
+    gap: 15px;
+
+    margin-top: auto;
+
+    padding-top: 16px;
+
+    border-top: 1px solid #eee;
+}
+
+.buybike-price {
+    margin: 0;
+
+    color: #111;
+
+    font-size: 24px;
+
+    font-weight: 800;
+}
+
+.buybike-emi {
+    margin: 5px 0 0;
+
+    color: #777;
+
+    font-size: 11px;
+}
+
+.buybike-down {
+    margin: 0;
+
+    color: #777;
+
+    font-size: 11px;
+
+    text-align: right;
+}
+
+
+/* =====================================================
+   VIEW DETAILS BUTTON
+===================================================== */
+
+.buybike-btn {
+    width: 100%;
+
+    margin-top: 16px;
+
+    padding: 13px 18px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #111;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.2s ease;
+}
+
+.buybike-btn:hover {
+    background: #ff3025;
+
+    transform: translateY(-1px);
+}
+
+.buybike-btn:active {
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   NO RESULTS
+===================================================== */
+
+.buybike-status {
+    grid-column: 1 / -1;
+
+    padding: 80px 20px;
+
+    text-align: center;
+
+    background: white;
+
+    border: 1px solid #eee;
+
+    border-radius: 15px;
+
+    color: #777;
+
+    font-size: 16px;
+}
+
+
+/* =====================================================
+   RESPONSIVE - 1200px
+===================================================== */
+
+@media (max-width: 1200px) {
+
+    .buybike-page {
+        padding: 30px 3%;
+    }
+
+    .buybike-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .buybike-filter-bar {
+        grid-template-columns:
+            1.5fr 1fr 1fr;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE - 800px
+===================================================== */
+
+@media (max-width: 800px) {
+
+    .buybike-filter-bar {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+    }
+
+    .buybike-search,
+    .buybike-select {
+        height: 52px;
+    }
+
+    .buybike-grid {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 20px;
+    }
+
+    .buybike-image {
+        height: 210px;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE - 600px
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .buybike-page {
+        padding: 20px 15px;
+    }
+
+    .buybike-filter-bar {
+        padding: 15px;
+
+        margin-bottom: 25px;
+    }
+
+    .buybike-grid {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+    .buybike-image {
+        height: 230px;
+    }
+
+    .buybike-name {
+        font-size: 18px;
+    }
+
+    .buybike-price {
+        font-size: 22px;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE - SMALL MOBILE
+===================================================== */
+
+@media (max-width: 400px) {
+
+    .buybike-page {
+        padding: 15px 10px;
+    }
+
+    .buybike-body {
+        padding: 16px;
+    }
+
+    .buybike-header {
+        flex-direction: column;
+    }
+
+    .buybike-meta {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .buybike-down {
+        text-align: left;
+    }
+}
+
+.buybike-card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.buybike-details-btn {
+    flex: 1;
+    padding: 10px;
+    background: #fff;
+    color: #4f46e5;
+    border: 1.5px solid #4f46e5;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.buybike-details-btn:hover {
+    background: #4f46e5;
+    color: #fff;
+}
+
+.buybike-incart-btn {
+    flex: 1;
+    padding: 10px;
+    background: #d1fae5;
+    color: #047857;
+    border: 1.5px solid #6ee7b7;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.buybike-btn {
+    flex: 1;
+    padding: 10px;
+    background: #111827;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.buybike-btn:hover {
+    background: #4f46e5;
+}
+
+/* ── Fix button alignment across all cards ── */
+.buybike-body {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+}
+
+.buybike-price-row {
+    margin-top: auto !important;
+    padding-top: 12px !important;
+    border-top: 1px solid #f3f4f6 !important;
+}
+
+.buybike-btn {
+    margin-top: 10px !important;
+    width: 100% !important;
+    flex-shrink: 0 !important;
+    padding: 10px 0 !important;
+    font-size: 14px !important;
+}
+
+/* ── Uniform button size for all cards ── */
+.buybike-btn {
+    width: 100% !important;
+    height: 42px !important;
+    padding: 0 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.buybike-details-btn {
+    width: 100%;
+    height: 42px;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1.5px solid #111827;
+    background: #fff;
+    color: #111827;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    transition: background 0.2s, color 0.2s;
+    margin-top: 8px;
+}
+
+.buybike-details-btn:hover {
+    background: #111827;
+    color: #fff;
+}
+
+/* Override View Details button to blue */
+.buybike-details-btn {
+    border-color: #4f46e5 !important;
+    background: #4f46e5 !important;
+    color: #fff !important;
+}
+
+.buybike-details-btn:hover {
+    background: #4338ca !important;
+    border-color: #4338ca !important;
+}
+
+/* =====================================================
+   PAGINATION
+===================================================== */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 40px 0 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.pagination button {
+    min-width: 42px;
+    height: 42px;
+    padding: 0 14px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 9px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.pagination button:hover:not(:disabled) {
+    background: #4f46e5;
+    color: #fff;
+    border-color: #4f46e5;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(79,70,229,0.25);
+}
+
+.pagination button.active {
+    background: #4f46e5;
+    color: #fff;
+    border-color: #4f46e5;
+    box-shadow: 0 4px 12px rgba(79,70,229,0.25);
+}
+
+.pagination button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: none;
+}

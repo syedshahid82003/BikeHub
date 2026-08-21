@@ -1,0 +1,607 @@
+* {
+    box-sizing: border-box;
+}
+
+.bike-details-page {
+    min-height: 100vh;
+    background: #f7f7f7;
+    padding: 40px 20px;
+}
+
+.details-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.back-button {
+    border: none;
+    background: none;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    margin-bottom: 25px;
+}
+
+.back-button:hover {
+    color: #ff5a1f;
+}
+
+
+/* ================= MAIN PRODUCT ================= */
+
+.product-main {
+    background: white;
+
+    border-radius: 15px;
+
+    padding: 30px;
+
+    display: grid;
+
+    grid-template-columns: 1.1fr 1fr;
+
+    gap: 50px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+}
+
+
+/* ================= GALLERY ================= */
+
+.main-image {
+    height: 430px;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    background: #f2f2f2;
+}
+
+.main-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.thumbnail-container {
+    display: flex;
+    gap: 12px;
+
+    margin-top: 15px;
+}
+
+.thumbnail {
+    width: 85px;
+    height: 65px;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    border: 2px solid transparent;
+
+    cursor: pointer;
+}
+
+.thumbnail.active {
+    border-color: #ff5a1f;
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ================= INFO ================= */
+
+.product-brand {
+    color: #ff5a1f;
+
+    text-transform: uppercase;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    font-weight: 700;
+}
+
+.product-info h1 {
+    font-size: 42px;
+
+    margin: 10px 0;
+}
+
+.product-rating {
+    font-size: 15px;
+
+    margin: 15px 0;
+}
+
+.product-rating span {
+    color: #777;
+
+    margin-left: 10px;
+}
+
+.detail-availability {
+    display: inline-block;
+
+    padding: 8px 13px;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+.available-text {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.unavailable-text {
+    color: #dc2626;
+    background: #fee2e2;
+}
+
+.description {
+    color: #666;
+
+    line-height: 1.7;
+
+    margin: 25px 0;
+}
+
+
+/* ================= LOCATION ================= */
+
+.location-detail {
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+
+    padding: 18px 0;
+}
+
+.location-detail p {
+    color: #777;
+    margin-bottom: 0;
+}
+
+
+/* ================= PRICING ================= */
+
+.pricing {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 10px;
+
+    margin: 25px 0;
+}
+
+.pricing div {
+    background: #f7f7f7;
+
+    padding: 15px;
+
+    border-radius: 8px;
+}
+
+.pricing span {
+    display: block;
+
+    color: #777;
+
+    font-size: 12px;
+}
+
+.pricing strong {
+    display: block;
+
+    font-size: 20px;
+
+    margin-top: 5px;
+}
+
+
+/* ================= BUTTON ================= */
+
+.rent-button {
+    width: 100%;
+
+    padding: 16px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #ff5a1f;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.rent-button:hover {
+    background: #e84b14;
+}
+
+.rent-button:disabled {
+    background: #aaa;
+
+    cursor: not-allowed;
+}
+
+
+/* ================= SECTIONS ================= */
+
+.specifications,
+.features-section,
+.rental-info {
+    background: white;
+
+    margin-top: 25px;
+
+    padding: 30px;
+
+    border-radius: 15px;
+}
+
+.specifications h2,
+.features-section h2,
+.rental-info h2 {
+    margin-top: 0;
+
+    margin-bottom: 25px;
+}
+
+
+/* ================= SPECIFICATIONS ================= */
+
+.spec-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+}
+
+.spec-grid div {
+    background: #f7f7f7;
+
+    padding: 18px;
+
+    border-radius: 8px;
+}
+
+.spec-grid span {
+    display: block;
+
+    color: #777;
+
+    font-size: 12px;
+
+    margin-bottom: 7px;
+}
+
+.spec-grid strong {
+    font-size: 15px;
+}
+
+
+/* ================= FEATURES ================= */
+
+.features-list {
+    display: flex;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+}
+
+.feature {
+    padding: 12px 18px;
+
+    background: #f0fdf4;
+
+    color: #15803d;
+
+    border-radius: 8px;
+
+    font-weight: 600;
+
+    font-size: 14px;
+}
+
+
+/* ================= RENTAL ================= */
+
+.rental-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.rental-grid div {
+    padding: 20px;
+
+    background: #f7f7f7;
+
+    border-radius: 8px;
+}
+
+.rental-grid span {
+    display: block;
+
+    color: #777;
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+}
+
+.rental-info h3 {
+    margin-top: 30px;
+}
+
+.rental-info ul {
+    padding-left: 20px;
+
+    color: #555;
+
+    line-height: 2;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 850px) {
+
+    .product-main {
+        grid-template-columns: 1fr;
+    }
+
+    .spec-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .product-info h1 {
+        font-size: 30px;
+    }
+
+    .main-image {
+        height: 300px;
+    }
+
+    .pricing {
+        grid-template-columns: 1fr;
+    }
+
+    .spec-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rental-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ── BOOKING MODAL ── */
+.booking-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(3px);
+}
+
+.booking-modal {
+    background: #fff;
+    border-radius: 18px;
+    padding: 32px;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: modalIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalIn {
+    from { transform: scale(0.88) translateY(20px); opacity: 0; }
+    to   { transform: scale(1)    translateY(0);    opacity: 1; }
+}
+
+.booking-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.booking-modal-header h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #111827;
+}
+
+.booking-close {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.booking-close:hover { background: #f3f4f6; color: #374151; }
+
+.booking-price-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    background: #f0f0ff;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #4f46e5;
+}
+
+.booking-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.booking-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.booking-field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #374151;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.booking-field input[type="date"] {
+    padding: 11px 12px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 9px;
+    font-size: 14px;
+    color: #111827;
+    outline: none;
+    background: #fafafa;
+    transition: border-color 0.2s;
+    width: 100%;
+    font-family: inherit;
+}
+
+.booking-field input[type="date"]:focus {
+    border-color: #4f46e5;
+    background: #fff;
+}
+
+/* ── BOOKING SUMMARY ── */
+.booking-summary {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.booking-summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.booking-summary-divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 10px 0;
+}
+
+.booking-summary-total {
+    font-size: 16px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 0;
+}
+
+.booking-confirm-btn {
+    width: 100%;
+    padding: 14px;
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.booking-confirm-btn:hover:not(:disabled) {
+    background: #4338ca;
+    transform: translateY(-1px);
+}
+
+.booking-confirm-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ── BOOKING SUCCESS ── */
+.booking-success {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.booking-success span {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 14px;
+}
+
+.booking-success h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+.booking-success p {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 4px;
+}
+
+.booking-total-confirm {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: #4f46e5 !important;
+    margin-top: 10px !important;
+}
+
+@media (max-width: 480px) {
+    .booking-fields { grid-template-columns: 1fr; }
+    .booking-modal { padding: 24px 18px; }
+}

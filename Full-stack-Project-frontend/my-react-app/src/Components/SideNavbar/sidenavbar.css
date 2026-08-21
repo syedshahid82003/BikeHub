@@ -1,0 +1,164 @@
+/* ── Sidebar container ───────────────────────────────────────────── */
+.sidenav {
+  display: flex;
+  flex-direction: column;
+  width: 240px;
+  height: 100vh;
+  max-height: 100vh;
+  background-color: #1e1e2e;
+  color: #cdd6f4;
+  transition: width 0.25s ease;
+  overflow: hidden;
+  position: sticky;
+  top: 0;
+  left: 0;
+  align-self: flex-start;
+  flex-shrink: 0;
+}
+
+.sidenav--collapsed {
+  width: 68px;
+}
+
+/* ── Header ──────────────────────────────────────────────────────── */
+.sidenav__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 16px;
+  border-bottom: 1px solid #313244;
+}
+
+.sidenav__logo {
+  font-size: 1.2rem;
+  font-weight: 800;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+
+.sidenav__toggle {
+  background: none;
+  border: none;
+  color: #cdd6f4;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.sidenav__toggle:hover {
+  background-color: #313244;
+}
+
+/* ── Nav list ────────────────────────────────────────────────────── */
+.sidenav__list {
+  list-style: none;
+  margin: 0;
+  padding: 12px 8px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ── Nav item (shared button style) ─────────────────────────────── */
+.sidenav__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: #a6adc8;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.sidenav__item:hover {
+  background-color: #313244;
+  color: #cdd6f4;
+}
+
+.sidenav__item--active {
+  background-color: #45475a;
+  color: #cba6f7;
+  font-weight: 600;
+}
+
+/* ── Icon & label ────────────────────────────────────────────────── */
+.sidenav__icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+}
+
+.sidenav__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────── */
+.sidenav__footer {
+  padding: 12px 8px;
+  border-top: 1px solid #313244;
+}
+
+.sidenav__logout {
+  color: #f38ba8;
+}
+
+.sidenav__logout:hover {
+  background-color: #3b2030;
+  color: #f38ba8;
+}
+
+/* ── Responsive: hide sidebar on small screens ───────────────────── */
+@media (max-width: 600px) {
+  .sidenav {
+    width: 68px;
+  }
+
+  .sidenav__label,
+  .sidenav__logo {
+    display: none;
+  }
+}
+
+.sidenav__badge {
+    background: #ef4444;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 9999px;
+    margin-left: 6px;
+}
+
+.sidenav__badge--dot {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    margin: 0;
+    min-width: 16px;
+    text-align: center;
+}
+
+@keyframes cartBounce {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.5); }
+    70%  { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+.cart-bounce {
+    animation: cartBounce 0.4s ease forwards;
+    display: inline-block;
+}

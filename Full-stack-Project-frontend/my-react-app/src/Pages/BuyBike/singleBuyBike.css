@@ -1,0 +1,144 @@
+.sbb-page {
+    flex: 1;
+    min-height: 100vh;
+    background: #f9fafb;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.sbb-back {
+    background: none;
+    border: none;
+    font-size: 14px;
+    color: #4f46e5;
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding: 0;
+}
+
+.sbb-card {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.sbb-image {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    display: block;
+}
+
+.sbb-body { padding: 28px 32px; }
+
+.sbb-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.sbb-name { font-size: 26px; font-weight: 700; color: #111827; margin: 0; }
+.sbb-sub { font-size: 14px; color: #6b7280; margin: 4px 0 0; }
+
+.sbb-badge { padding: 5px 14px; border-radius: 9999px; font-size: 13px; font-weight: 500; }
+.badge-available { background: #d1fae5; color: #047857; }
+.badge-booked { background: #fee2e2; color: #b91c1c; }
+
+.sbb-rating { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #374151; margin-bottom: 20px; }
+.sbb-rating .star { color: #f59e0b; font-size: 18px; }
+
+.sbb-divider { border: none; border-top: 1px solid #f3f4f6; margin: 16px 0; }
+.sbb-section-title { font-size: 15px; font-weight: 600; color: #374151; margin: 0 0 12px; }
+
+.sbb-specs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.sbb-spec { background: #f9fafb; border-radius: 10px; padding: 12px 14px; }
+.spec-label { font-size: 11px; color: #9ca3af; margin: 0 0 4px; text-transform: uppercase; }
+.spec-value { font-size: 14px; font-weight: 600; color: #111827; margin: 0; }
+
+.sbb-features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.sbb-tag { font-size: 12px; background: #ede9fe; color: #4f46e5; padding: 4px 12px; border-radius: 9999px; }
+
+.sbb-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.sbb-incl { font-size: 13px; background: #f0fdf4; color: #15803d; padding: 4px 12px; border-radius: 9999px; border: 1px solid #bbf7d0; }
+
+.sbb-description { font-size: 14px; color: #6b7280; line-height: 1.6; margin-bottom: 8px; }
+.sbb-location { font-size: 13px; color: #6b7280; margin-bottom: 16px; }
+
+.sbb-pricing {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.sbb-price { font-size: 32px; font-weight: 700; color: #111827; margin: 0; }
+.sbb-emi { font-size: 13px; color: #6b7280; margin: 4px 0; }
+.sbb-down { font-size: 13px; color: #6b7280; margin: 0; }
+
+.sbb-colors { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sbb-color-tag { font-size: 12px; background: #f3f4f6; color: #374151; padding: 4px 10px; border-radius: 9999px; }
+
+.sbb-actions { display: flex; gap: 12px; }
+
+.sbb-cart-btn {
+    flex: 1;
+    padding: 14px;
+    background: #111827;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.sbb-cart-btn:hover { background: #4f46e5; }
+
+.sbb-incart-btn {
+    flex: 1;
+    padding: 14px;
+    background: #d1fae5;
+    color: #047857;
+    border: 1.5px solid #6ee7b7;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sbb-buy-btn {
+    flex: 1;
+    padding: 14px;
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.sbb-buy-btn:hover { background: #4338ca; }
+
+.sbb-loading { text-align: center; padding: 80px; color: #6b7280; }
+
+@media (max-width: 768px) {
+    .sbb-specs { grid-template-columns: repeat(2, 1fr); }
+    .sbb-image { height: 240px; }
+    .sbb-actions { flex-direction: column; }
+}

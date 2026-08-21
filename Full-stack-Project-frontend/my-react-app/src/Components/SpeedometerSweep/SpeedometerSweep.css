@@ -1,0 +1,183 @@
+/* ── OVERLAY ── */
+.spd-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(8, 9, 14, 0.97);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow: hidden;
+}
+
+.spd-in,
+.spd-sweep,
+.spd-hold  { opacity: 1; }
+.spd-out   { opacity: 0; }
+
+/* ── BACKGROUND GLOW BLOB ── */
+.spd-glow-blob {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,107,26,0.12) 0%, transparent 70%);
+    animation: blobPulse 1.8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes blobPulse {
+    0%, 100% { transform: scale(1);   opacity: 0.6; }
+    50%       { transform: scale(1.2); opacity: 1;   }
+}
+
+/* ── PARTICLES ── */
+.spd-particle {
+    position: absolute;
+    border-radius: 50%;
+    background: #FF6B1A;
+    opacity: 0;
+    animation: particleFly 0.9s ease-out forwards;
+}
+
+@keyframes particleFly {
+    0%   { opacity: 1;   transform: translate(0, 0)             scale(1);   }
+    100% { opacity: 0;   transform: translate(var(--dx), var(--dy)) scale(0); }
+}
+
+/* ── CARD ── */
+.spd-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: cardIn 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+
+@keyframes cardIn {
+    from { transform: scale(0.7) translateY(30px); opacity: 0; }
+    to   { transform: scale(1)   translateY(0);    opacity: 1; }
+}
+
+/* ── BRAND ── */
+.spd-brand {
+    display: flex;
+    gap: 1px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-bottom: 4px;
+}
+
+.spd-brand-bike { color: #ffffff; }
+.spd-brand-hub  { color: #FF6B1A; }
+
+/* ── SVG ── */
+.spd-svg {
+    filter: drop-shadow(0 0 24px rgba(255,107,26,0.3));
+    overflow: visible;
+}
+
+/* ── SPEED READOUT ── */
+.spd-readout {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    line-height: 1;
+    margin-top: -6px;
+}
+
+.spd-speed {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 52px;
+    font-weight: 700;
+    color: #F5F3EE;
+    letter-spacing: -2px;
+    min-width: 3ch;
+    text-align: right;
+    /* counter-like flip */
+    transition: color 0.1s;
+}
+
+.spd-unit {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a5070;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding-bottom: 8px;
+}
+
+/* ── DIVIDER ── */
+.spd-divider {
+    width: 180px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #2a2f45, transparent);
+    margin: 6px 0;
+}
+
+/* ── WELCOME TEXT ── */
+.spd-welcome {
+    font-size: 15px;
+    font-weight: 700;
+    color: #6b7280;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.5s ease 0.4s, transform 0.5s ease 0.4s;
+}
+
+.spd-welcome--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.spd-welcome span {
+    color: #FF6B1A;
+}
+
+/* ── SUB TEXT ── */
+.spd-sub {
+    font-size: 11px;
+    color: #3a4060;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.4s ease 0.1s, transform 0.4s ease 0.1s;
+}
+
+.spd-sub--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── ROAD LINES (decorative) ── */
+.spd-overlay::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 35vh;
+    background: repeating-linear-gradient(
+        to bottom,
+        #FF6B1A 0px,
+        #FF6B1A 30px,
+        transparent 30px,
+        transparent 55px
+    );
+    opacity: 0.12;
+    animation: roadScroll 0.4s linear infinite;
+}
+
+@keyframes roadScroll {
+    from { background-position: 0 0;   }
+    to   { background-position: 0 55px; }
+}

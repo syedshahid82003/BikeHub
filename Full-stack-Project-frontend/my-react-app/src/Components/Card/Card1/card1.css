@@ -1,0 +1,114 @@
+/* card1.css */
+
+.Main-Image {
+  position: relative;
+  width: 100%;
+  height: 90vh;
+  min-height: 480px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.Main-Image__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Dark gradient so text stays readable over any photo */
+.Main-Image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.35) 50%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  z-index: 1;
+}
+
+.Main-Image__overlay {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  padding: 0 20px;
+  max-width: 700px;
+}
+
+.Main-Image__heading h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.Main-Image__text {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #e5e5e5;
+}
+
+.Main-Image__actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  padding: 14px 28px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  border: 2px solid #fff;
+}
+
+.btn--primary {
+  background: #fff;
+  color: #111;
+}
+
+.btn--primary:hover {
+  background: #f2c94c;
+  border-color: #f2c94c;
+  transform: translateY(-2px);
+}
+
+.btn--outline {
+  background: transparent;
+  color: #fff;
+}
+
+.btn--outline:hover {
+  background: #fff;
+  color: #111;
+  transform: translateY(-2px);
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .Main-Image {
+    height: 70vh;
+  }
+  .btn {
+    padding: 12px 22px;
+    font-size: 0.85rem;
+  }
+}

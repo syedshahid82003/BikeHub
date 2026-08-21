@@ -1,0 +1,122 @@
+[
+    {
+        "name": "Royal Enfield Classic 350",
+        "brand": "Royal Enfield",
+        "type": "Cruiser",
+        "pricePerDay": 800,
+        "available": true,
+        "cc": 350
+    },
+    {
+        "name": "Royal Enfield Bullet 500",
+        "brand": "Royal Enfield",
+        "type": "Cruiser",
+        "pricePerDay": 1000,
+        "available": true,
+        "cc": 500
+    },
+    {
+        "name": "KTM Duke 200",
+        "brand": "KTM",
+        "type": "Naked",
+        "pricePerDay": 900,
+        "available": true,
+        "cc": 200
+    },
+    {
+        "name": "KTM Duke 390",
+        "brand": "KTM",
+        "type": "Naked",
+        "pricePerDay": 1200,
+        "available": false,
+        "cc": 390
+    },
+    {
+        "name": "Bajaj Pulsar NS200",
+        "brand": "Bajaj",
+        "type": "Sports",
+        "pricePerDay": 700,
+        "available": true,
+        "cc": 200
+    },
+    {
+        "name": "Bajaj Dominar 400",
+        "brand": "Bajaj",
+        "type": "Touring",
+        "pricePerDay": 1100,
+        "available": true,
+        "cc": 400
+    },
+    {
+        "name": "Honda CB Hornet 160R",
+        "brand": "Honda",
+        "type": "Sports",
+        "pricePerDay": 600,
+        "available": true,
+        "cc": 160
+    },
+    {
+        "name": "Honda CB300R",
+        "brand": "Honda",
+        "type": "Naked",
+        "pricePerDay": 1000,
+        "available": false,
+        "cc": 300
+    },
+    {
+        "name": "Yamaha MT-15",
+        "brand": "Yamaha",
+        "type": "Naked",
+        "pricePerDay": 750,
+        "available": true,
+        "cc": 155
+    },
+    {
+        "name": "Yamaha R15 V4",
+        "brand": "Yamaha",
+        "type": "Sports",
+        "pricePerDay": 950,
+        "available": true,
+        "cc": 155
+    },
+    {
+        "name": "TVS Apache RTR 200",
+        "brand": "TVS",
+        "type": "Sports",
+        "pricePerDay": 700,
+        "available": true,
+        "cc": 200
+    },
+    {
+        "name": "TVS Apache RR 310",
+        "brand": "TVS",
+        "type": "Sports",
+        "pricePerDay": 1300,
+        "available": false,
+        "cc": 310
+    },
+    {
+        "name": "Suzuki Gixxer SF 250",
+        "brand": "Suzuki",
+        "type": "Sports",
+        "pricePerDay": 850,
+        "available": true,
+        "cc": 250
+    },
+    {
+        "name": "Royal Enfield Himalayan",
+        "brand": "Royal Enfield",
+        "type": "Adventure",
+        "pricePerDay": 1400,
+        "available": true,
+        "cc": 411
+    },
+    {
+        "name": "KTM Adventure 390",
+        "brand": "KTM",
+        "type": "Adventure",
+        "pricePerDay": 1600,
+        "available": true,
+        "cc": 390
+    }
+]

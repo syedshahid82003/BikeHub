@@ -1,0 +1,442 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.rb-page {
+    width: 100%;
+    min-height: 100vh;
+    background: #f3f4f8;
+    padding: 32px 4%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.rb-back {
+    background: none;
+    border: none;
+    color: #4f46e5;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 0;
+}
+
+.rb-back:hover { text-decoration: underline; }
+
+/* ── LOADING ── */
+.rb-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    gap: 16px;
+    color: #6b7280;
+}
+
+.rb-spinner {
+    width: 38px;
+    height: 38px;
+    border: 3px solid #e5e7eb;
+    border-top-color: #4f46e5;
+    border-radius: 50%;
+    animation: rbspin 0.7s linear infinite;
+}
+
+@keyframes rbspin { to { transform: rotate(360deg); } }
+
+/* ── LAYOUT ── */
+.rb-layout {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 30px;
+    align-items: start;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* ── LEFT SUMMARY ── */
+.rb-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: sticky;
+    top: 24px;
+}
+
+.rb-bike-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.rb-bike-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.rb-bike-info { padding: 18px; }
+
+.rb-bike-info h3 {
+    font-size: 19px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.rb-bike-info p {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 4px;
+}
+
+.rb-location { font-size: 12px; color: #9ca3af; margin-bottom: 12px !important; }
+
+.rb-spec-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.rb-spec-pills span {
+    font-size: 11px;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    color: #374151;
+    padding: 4px 10px;
+    border-radius: 9999px;
+}
+
+.rb-avail {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #16a34a;
+}
+
+.rb-avail-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.avail-green { background: #16a34a; }
+
+/* ── PRICING, COST, DOCS CARDS ── */
+.rb-pricing-card,
+.rb-cost-card,
+.rb-docs-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.rb-card-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #374151;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+}
+
+.rb-pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.rb-pricing-grid div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.rb-pricing-grid span {
+    font-size: 11px;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.rb-pricing-grid strong {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* ── COST ROWS ── */
+.rb-cost-rows { display: flex; flex-direction: column; gap: 8px; }
+
+.rb-cost-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.rb-cost-divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 4px 0;
+}
+
+.rb-cost-total {
+    font-size: 17px;
+    font-weight: 800;
+    color: #111827;
+}
+
+/* ── DOCS LIST ── */
+.rb-docs-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rb-docs-list li {
+    font-size: 13px;
+    color: #374151;
+    font-weight: 600;
+}
+
+/* ── RIGHT FORM ── */
+.rb-form-section {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 36px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.rb-form-section h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.rb-form-sub {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+
+.rb-form { display: flex; flex-direction: column; gap: 18px; }
+
+.rb-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.rb-field { display: flex; flex-direction: column; gap: 7px; }
+
+.rb-field label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #374151;
+}
+
+.rb-field input,
+.rb-field textarea {
+    padding: 13px 16px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 9px;
+    font-size: 14px;
+    color: #111827;
+    background: #fafafa;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    resize: vertical;
+    width: 100%;
+}
+
+.rb-field input::placeholder,
+.rb-field textarea::placeholder { color: #9ca3af; }
+
+.rb-field input:focus,
+.rb-field textarea:focus {
+    border-color: #4f46e5;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+}
+
+/* ── DURATION PILL ── */
+.rb-duration-pill {
+    background: #f0fdf4;
+    border: 1.5px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #16a34a;
+    text-align: center;
+}
+
+/* ── TERMS ── */
+.rb-terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+.rb-terms input { margin-top: 3px; flex-shrink: 0; cursor: pointer; }
+
+/* ── SUBMIT ── */
+.rb-submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.rb-submit-btn:hover:not(:disabled) {
+    background: #4338ca;
+    transform: translateY(-2px);
+}
+
+.rb-submit-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    background: #9ca3af;
+}
+
+/* ── SUCCESS PAGE ── */
+.rb-success-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+}
+
+.rb-success-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 48px 40px;
+    max-width: 540px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    animation: rbSuccessIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+@keyframes rbSuccessIn {
+    from { transform: scale(0.88); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+}
+
+.rb-success-icon { font-size: 60px; margin-bottom: 16px; }
+
+.rb-success-card h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 12px;
+}
+
+.rb-success-card > p {
+    font-size: 15px;
+    color: #6b7280;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.rb-success-details {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 28px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rb-success-details div {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.rb-success-details span { color: #6b7280; }
+.rb-success-details strong { color: #111827; font-weight: 700; }
+
+.rb-success-total {
+    font-size: 16px !important;
+    font-weight: 800;
+    padding-top: 10px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.rb-success-total span { color: #374151 !important; font-weight: 700; }
+.rb-success-total strong { color: #4f46e5 !important; font-size: 18px; }
+
+.rb-success-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.rb-success-btns button {
+    padding: 12px 26px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 2px solid #4f46e5;
+    background: #4f46e5;
+    color: #fff;
+    transition: all 0.2s;
+}
+
+.rb-success-btns button:hover { background: #4338ca; }
+
+.rb-success-btns button.outline {
+    background: transparent;
+    color: #4f46e5;
+}
+
+.rb-success-btns button.outline:hover {
+    background: #4f46e5;
+    color: #fff;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+    .rb-layout { grid-template-columns: 1fr; }
+    .rb-summary { position: static; }
+}
+
+@media (max-width: 600px) {
+    .rb-form-row { grid-template-columns: 1fr; }
+    .rb-form-section { padding: 24px 18px; }
+    .rb-success-card { padding: 32px 20px; }
+}
