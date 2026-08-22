@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import axios from "axios"
+import API from "../../api/api"
 import "./aboutus.css"
 
 function AboutUs() {
@@ -9,7 +9,7 @@ function AboutUs() {
     const navigate = useNavigate()
 
     useEffect(() => {
-        axios.get("http://localhost:8700/api/aboutus")
+        API.get("/api/aboutus")
             .then(res => setData(res.data))
             .catch(err => console.error("Failed to fetch about us", err))
             .finally(() => setLoading(false))

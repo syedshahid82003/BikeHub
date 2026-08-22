@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import axios from "axios"
+import API from "../../api/api"
 import "./contactus.css"
 
 function ContactUs() {
@@ -11,7 +11,7 @@ function ContactUs() {
     const [error, setError] = useState("")
 
     useEffect(() => {
-        axios.get("http://localhost:8700/api/contact/info")
+        API.get("/api/contact/info")
             .then(res => setInfo(res.data))
             .catch(err => console.error("Failed to fetch contact info", err))
     }, [])
@@ -26,7 +26,7 @@ function ContactUs() {
         setError("")
         setSubmitting(true)
         try {
-            await axios.post("http://localhost:8700/api/contact", form)
+            await API.post("/api/contact", form)
             setSent(true)
             setForm({ name: "", email: "", subject: "", message: "" })
         } catch (err) {

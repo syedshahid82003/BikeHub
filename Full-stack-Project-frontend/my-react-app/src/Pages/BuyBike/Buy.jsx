@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import axios from "axios"
+import API, { imgUrl } from "../../api/api"
 import { useNavigate } from "react-router-dom"
 import './buy.css'
 import { useCartWishlist } from "../../context/CartWishlistContext"
@@ -20,14 +20,12 @@ function BuyBike({ showFilters = true }) {
     const token = localStorage.getItem('token')
 
     useEffect(() => {
-        axios.get('http://localhost:8700/api/buybike')
+        API.get('/api/buybike')
             .then((response) => setbuyBike(response.data))
             .catch((err) => console.log('Failed to fetch the data', err))
 
         if (token) {
-            axios.get('http://localhost:8700/api/cart', {
-                headers: { Authorization: `Bearer ${token}` }
-            }).then(res => {
+            API.get('/api/cart').then(res => {
                 const ids = res.data.map(i => i.product?._id).filter(Boolean)
                 setCartIds(ids)
             }).catch(() => {})
@@ -37,14 +35,10 @@ function BuyBike({ showFilters = true }) {
     function handleAddToCart(bike, e) {
         if (!token) { alert('Please login first'); return }
 
-        // fire animation before API call
-        const imgSrc = bike.images?.[0]?.startsWith('http') ? bike.images[0] : `http://localhost:8700${bike.images?.[0]}`
-        flyToCart(e.currentTarget, imgSrc)
+        flyToCart(e.currentTarget, imgUrl(bike.images?.[0]))
 
-        axios.post('http://localhost:8700/api/cart',
-            { productId: bike._id, productModel: 'BuyBike' },
-            { headers: { Authorization: `Bearer ${token}` } }
-        ).then(() => {
+        API.post('/api/cart', { productId: bike._id, productModel: 'BuyBike' })
+        .then(() => {
             setCartCount(prev => prev + 1)
             setCartIds(prev => [...prev, bike._id])
         }).catch(err => alert(err.response?.data?.message || 'Failed'))
@@ -122,7 +116,7 @@ function BuyBike({ showFilters = true }) {
                         return (
                             <div key={bike.id || bike._id} className="buybike-card">
                                 <img
-                                    src={bike.images?.[0]?.startsWith('http') ? bike.images[0] : `http://localhost:8700${bike.images?.[0]}`}
+                                    src={imgUrl(bike.images?.[0])}
                                     alt={bike.name}
                                     className="buybike-image"
                                     onError={(e) => { e.target.src = `https://placehold.co/400x200?text=${bike.name}` }}

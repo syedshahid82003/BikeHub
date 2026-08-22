@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import API, { imgUrl } from "../../api/api";
 import { useNavigate, useParams } from "react-router-dom";
 import "./singleRent.css";
 
@@ -12,7 +12,7 @@ function BikeDetails() {
     const navigate = useNavigate();
 
     useEffect(() => {
-        axios.get(`http://localhost:8700/api/rentbike/${id}`)
+        API.get(`/api/rentbike/${id}`)
             .then((response) => { setBike(response.data); setLoading(false); })
             .catch((err) => { console.log("Failed to fetch bike", err); setLoading(false); });
     }, [id]);
@@ -47,7 +47,7 @@ function BikeDetails() {
                         <div className="main-image">
 
                             <img
-                                src={bike.images?.[selectedImage]?.startsWith('http') ? bike.images[selectedImage] : `http://localhost:8700${bike.images?.[selectedImage]}`}
+                                src={imgUrl(bike.images?.[selectedImage])}
                                 alt={bike.name}
                                 onError={(e) => { e.target.src = `https://placehold.co/800x400?text=${bike.name}` }}
                             />
@@ -71,7 +71,7 @@ function BikeDetails() {
                                 >
 
                                     <img
-                                        src={image?.startsWith('http') ? image : `http://localhost:8700${image}`}
+                                        src={imgUrl(image)}
                                         alt={`${bike.name}-${index}`}
                                         onError={(e) => { e.target.src = `https://placehold.co/100x70?text=img` }}
                                     />

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import axios from "axios"
+import API, { imgUrl } from "../../api/api"
 import { useCartWishlist } from "../../context/CartWishlistContext"
 import './profile.css'
 
@@ -15,10 +15,9 @@ function Profile() {
 
     useEffect(() => {
         if (!user || !token) { navigate('/'); return }
-        const headers = { Authorization: `Bearer ${token}` }
         Promise.all([
-            axios.get('http://localhost:8700/api/cart', { headers }),
-            axios.get('http://localhost:8700/api/wishlist', { headers })
+            API.get('/api/cart'),
+            API.get('/api/wishlist')
         ]).then(([cartRes, wishRes]) => {
             setCartItems(cartRes.data)
             setWishlistItems(wishRes.data)
@@ -85,7 +84,7 @@ function Profile() {
                                     <div key={item._id} className="profile-item-card"
                                         onClick={() => navigate(`/buy-bike/${bike._id}`)}>
                                         <img
-                                            src={bike.images?.[0]?.startsWith('http') ? bike.images[0] : `http://localhost:8700${bike.images?.[0]}`}
+                                            src={imgUrl(bike.images?.[0])}
                                             alt={bike.name}
                                             onError={(e) => { e.target.src = `https://placehold.co/80x60?text=bike` }}
                                         />
@@ -118,7 +117,7 @@ function Profile() {
                                     <div key={item._id} className="profile-item-card"
                                         onClick={() => navigate(isRent ? `/rent-bike/${bike._id}` : `/buy-bike/${bike._id}`)}>
                                         <img
-                                            src={bike.images?.[0]?.startsWith('http') ? bike.images[0] : `http://localhost:8700${bike.images?.[0]}`}
+                                            src={imgUrl(bike.images?.[0])}
                                             alt={bike.name}
                                             onError={(e) => { e.target.src = `https://placehold.co/80x60?text=bike` }}
                                         />

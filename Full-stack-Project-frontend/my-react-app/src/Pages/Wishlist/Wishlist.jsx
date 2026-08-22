@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import axios from "axios"
+import API, { imgUrl } from "../../api/api"
 import { useNavigate } from "react-router-dom"
 import './wishlist.css'
 import { useCartWishlist } from "../../context/CartWishlistContext"
@@ -14,17 +14,13 @@ function Wishlist() {
 
     useEffect(() => {
         if (!token) { navigate('/login'); return }
-        axios.get('http://localhost:8700/api/wishlist', {
-            headers: { Authorization: `Bearer ${token}` }
-        })
+        API.get('/api/wishlist')
         .then(res => { setWishlistItems(res.data); setLoading(false) })
         .catch(() => { setError("Failed to load wishlist."); setLoading(false) })
     }, [])
 
     function removeItem(productId) {
-        axios.delete(`http://localhost:8700/api/wishlist/${productId}`, {
-            headers: { Authorization: `Bearer ${token}` }
-        }).then(() => {
+        API.delete(`/api/wishlist/${productId}`).then(() => {
             setWishlistItems(prev => prev.filter(i => i.product?._id !== productId))
             setWishlistCount(prev => prev - 1)
         }).catch(() => alert("Failed to remove item"))
@@ -61,9 +57,7 @@ function Wishlist() {
 
                         // Determine if it's a rent or buy bike
                         const isRent = !!bike.pricePerDay
-                        const imageUrl = bike.images?.[0]?.startsWith('http')
-                            ? bike.images[0]
-                            : `http://localhost:8700${bike.images?.[0]}`
+                        const imageUrl = imgUrl(bike.images?.[0])
                         const detailPath = isRent ? `/rent-bike/${bike._id}` : `/buy-bike/${bike._id}`
                         const priceDisplay = isRent
                             ? `₹${bike.pricePerDay?.toLocaleString('en-IN')}/day`

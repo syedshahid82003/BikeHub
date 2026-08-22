@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useParams, useNavigate } from "react-router-dom"
-import axios from "axios"
+import API, { imgUrl } from "../../api/api"
 import { useCartWishlist } from "../../context/CartWishlistContext"
 import './singleBuyBike.css'
 
@@ -13,14 +13,12 @@ function SingleBuyBike() {
     const token = localStorage.getItem('token')
 
     useEffect(() => {
-        axios.get(`http://localhost:8700/api/buybike/${id}`)
+        API.get(`/api/buybike/${id}`)
             .then(res => setBike(res.data))
             .catch(err => console.log(err))
 
         if (token) {
-            axios.get('http://localhost:8700/api/cart', {
-                headers: { Authorization: `Bearer ${token}` }
-            }).then(res => {
+            API.get('/api/cart').then(res => {
                 const ids = res.data.map(i => i.product?._id)
                 setInCart(ids.includes(id))
             }).catch(() => {})
@@ -29,10 +27,8 @@ function SingleBuyBike() {
 
     function handleAddToCart() {
         if (!token) { navigate('/login'); return }
-        axios.post('http://localhost:8700/api/cart',
-            { productId: bike._id, productModel: 'BuyBike' },
-            { headers: { Authorization: `Bearer ${token}` } }
-        ).then(() => {
+        API.post('/api/cart', { productId: bike._id, productModel: 'BuyBike' })
+        .then(() => {
             setCartCount(prev => prev + 1)
             setInCart(true)
         }).catch(err => alert(err.response?.data?.message || 'Failed'))
@@ -51,7 +47,7 @@ function SingleBuyBike() {
 
             <div className="sbb-card">
                 <img
-                    src={bike.images?.[0]?.startsWith('http') ? bike.images[0] : `http://localhost:8700${bike.images?.[0]}`}
+                    src={imgUrl(bike.images?.[0])}
                     alt={bike.name}
                     className="sbb-image"
                     onError={(e) => { e.target.src = `https://placehold.co/900x380?text=${bike.name}` }}

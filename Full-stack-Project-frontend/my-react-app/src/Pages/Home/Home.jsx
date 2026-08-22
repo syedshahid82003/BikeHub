@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-import axios from "axios";
+import API, { imgUrl } from "../../api/api";
 import "./home.css";
 
 function Home() {
@@ -15,7 +15,7 @@ function Home() {
     const [searchText, setSearchText] = useState('')
 
     useEffect(() => {
-        axios.get('http://localhost:8700/api/allProducts')
+        API.get('/api/allProducts')
             .then(res => setPopularBikes(res.data.slice(0, 9)))
             .catch(() => {})
     }, [])
@@ -173,7 +173,7 @@ function Home() {
                             {filteredBikes.map((bike) => (
                                 <BikeCard
                                     key={bike._id}
-                                    image={bike.images?.[0]?.startsWith('http') ? bike.images[0] : `http://localhost:8700${bike.images?.[0]}`}
+                                    image={imgUrl(bike.images?.[0])}
                                     name={bike.name}
                                     type={bike.category}
                                     price={`₹${bike.pricePerDay}`}

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, useCallback } from "react"
-import axios from "axios"
+import API from "../api/api"
 
 const CartWishlistContext = createContext()
 
@@ -15,13 +15,12 @@ export function CartWishlistProvider({ children }) {
             setWishlistCount(0)
             return
         }
-        const headers = { Authorization: `Bearer ${activeToken}` }
 
-        axios.get('http://localhost:8700/api/cart', { headers })
+        API.get('/api/cart')
             .then(res => setCartCount(res.data.length))
             .catch(() => {})
 
-        axios.get('http://localhost:8700/api/wishlist', { headers })
+        API.get('/api/wishlist')
             .then(res => setWishlistCount(res.data.length))
             .catch(() => {})
     }, [])

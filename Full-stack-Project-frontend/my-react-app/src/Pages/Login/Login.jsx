@@ -1,5 +1,5 @@
 import { useState } from "react"
-import axios from "axios"
+import API from "../../api/api"
 import { useNavigate } from "react-router-dom"
 import './login.css'
 import { useCartWishlist } from "../../context/CartWishlistContext"
@@ -33,14 +33,25 @@ function Login() {
         }
 
         try {
-            const res = await axios.post('http://localhost:8700/api/auth/login', form)
+            const res = await API.post('/api/auth/login', form)
             localStorage.setItem('token', res.data.token)
             localStorage.setItem('user', JSON.stringify(res.data.user))
             onLogin(res.data.token)
             setUserName(res.data.user?.name || 'Rider')
             setShowSweep(true)
         } catch (err) {
-            alert(err.response?.data?.message || 'Login failed')
+            const status = err.response?.status
+            const msg = err.response?.data?.message
+
+            if (!err.response) {
+                alert('Cannot reach the server. Check if VITE_API_BASE_URL is set correctly on Vercel.')
+            } else if (status === 400) {
+                alert(msg || 'Invalid email or password.')
+            } else if (status === 500) {
+                alert('Server error. Backend may not be connected to the database.')
+            } else {
+                alert(msg || `Error ${status}: Login failed`)
+            }
         }
     }
 

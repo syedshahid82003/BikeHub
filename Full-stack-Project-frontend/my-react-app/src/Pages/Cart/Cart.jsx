@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import axios from "axios"
+import API, { imgUrl } from "../../api/api"
 import { useNavigate } from "react-router-dom"
 import './cart.css'
 import { useCartWishlist } from "../../context/CartWishlistContext"
@@ -14,17 +14,13 @@ function Cart() {
 
     useEffect(() => {
         if (!token) { navigate('/login'); return }
-        axios.get('http://localhost:8700/api/cart', {
-            headers: { Authorization: `Bearer ${token}` }
-        })
+        API.get('/api/cart')
         .then(res => { setCartItems(res.data); setLoading(false) })
         .catch(() => { setError("Failed to load cart."); setLoading(false) })
     }, [])
 
     function removeItem(productId) {
-        axios.delete(`http://localhost:8700/api/cart/${productId}`, {
-            headers: { Authorization: `Bearer ${token}` }
-        }).then(() => {
+        API.delete(`/api/cart/${productId}`).then(() => {
             setCartItems(prev => prev.filter(i => i.product?._id !== productId))
             setCartCount(prev => prev - 1)
         }).catch(() => alert("Failed to remove item"))
@@ -69,7 +65,7 @@ function Cart() {
                             return (
                                 <div key={item._id} className="cart-card">
                                     <img
-                                        src={bike.images?.[0]?.startsWith('http') ? bike.images[0] : `http://localhost:8700${bike.images?.[0]}`}
+                                        src={imgUrl(bike.images?.[0])}
                                         alt={bike.name}
                                         className="cart-image"
                                         onClick={() => navigate(`/buy-bike/${bike._id}`)}

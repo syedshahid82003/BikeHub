@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useParams, useNavigate } from "react-router-dom"
-import axios from "axios"
+import API, { imgUrl } from "../../api/api"
 import "./rentbooking.css"
 
 function RentBooking() {
@@ -24,7 +24,7 @@ function RentBooking() {
     })
 
     useEffect(() => {
-        axios.get(`http://localhost:8700/api/rentbike/${id}`)
+        API.get(`/api/rentbike/${id}`)
             .then(res => { setBike(res.data); setLoading(false) })
             .catch(() => setLoading(false))
     }, [id])
@@ -101,7 +101,7 @@ function RentBooking() {
                         {/* Bike card */}
                         <div className="rb-bike-card">
                             <img
-                                src={bike.images?.[0]?.startsWith('http') ? bike.images[0] : `http://localhost:8700${bike.images?.[0]}`}
+                                src={imgUrl(bike.images?.[0])}
                                 alt={bike.name}
                                 onError={e => { e.target.src = `https://placehold.co/400x220?text=${bike.name}` }}
                             />

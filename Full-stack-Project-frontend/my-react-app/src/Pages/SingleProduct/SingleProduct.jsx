@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useParams, useNavigate } from "react-router-dom"
-import axios from "axios"
+import API, { imgUrl } from "../../api/api"
 import './singleProduct.css'
 
 function RatingGauge({ rating = 0, reviews = 0 }) {
@@ -37,7 +37,7 @@ function SingleProduct() {
     const [error, setError] = useState(false)
 
     useEffect(() => {
-        axios.get(`http://localhost:8700/api/allProducts/${id}`)
+        API.get(`/api/allProducts/${id}`)
             .then((res) => setProduct(res.data))
             .catch(() => setError(true))
     }, [id])
@@ -55,7 +55,7 @@ function SingleProduct() {
             <div className="single-card">
                 <div className="single-image-wrap">
                     <img
-                        src={product.images?.[0]?.startsWith('http') ? product.images[0] : `http://localhost:8700${product.images?.[0]}`}
+                        src={imgUrl(product.images?.[0])}
                         alt={product.name}
                         className="single-image"
                         onError={(e) => { e.target.src = `https://placehold.co/900x400?text=${product.name}` }}

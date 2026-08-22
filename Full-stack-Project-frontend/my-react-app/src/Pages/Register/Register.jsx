@@ -1,5 +1,5 @@
 import { useState } from "react"
-import axios from "axios"
+import API from "../../api/api"
 import { useNavigate } from "react-router-dom"
 import "./register.css"
 import { useCartWishlist } from "../../context/CartWishlistContext"
@@ -48,10 +48,7 @@ function Register() {
 
         try {
 
-            const res = await axios.post(
-                "http://localhost:8700/api/auth/register",
-                form
-            )
+            const res = await API.post("/api/auth/register", form)
 
             localStorage.setItem("token", res.data.token)
             localStorage.setItem("user", JSON.stringify(res.data.user))

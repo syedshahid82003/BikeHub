@@ -1,17 +1,14 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import API, { imgUrl } from "../../api/api";
 import { useNavigate } from "react-router-dom";
 import "./rent.css";
 import { useCartWishlist } from "../../context/CartWishlistContext";
 
 function addToWishlistAPI(bike, setWishlistCount) {
-    const token = localStorage.getItem('token')
-    if (!token) { alert('Please login first'); return }
-    axios.post('http://localhost:8700/api/wishlist',
-        { productId: bike._id, productModel: 'RentBike' },
-        { headers: { Authorization: `Bearer ${token}` } }
-    ).then(() => setWishlistCount(prev => prev + 1))
-     .catch(err => alert(err.response?.data?.message || 'Failed'))
+    if (!localStorage.getItem('token')) { alert('Please login first'); return }
+    API.post('/api/wishlist', { productId: bike._id, productModel: 'RentBike' })
+        .then(() => setWishlistCount(prev => prev + 1))
+        .catch(err => alert(err.response?.data?.message || 'Failed'))
 }
 
 function RentBike() {
@@ -26,8 +23,7 @@ function RentBike() {
     const { setWishlistCount } = useCartWishlist()
 
     useEffect(() => { 
-        axios
-            .get("http://localhost:8700/api/rentbike")
+        API.get("/api/rentbike")
             .then((response) => {
                 setRentBike(response.data);
                 setLoading(false);
@@ -221,7 +217,7 @@ function RentBike() {
                                 {/* IMAGE */}
                                 <div className="bike-image">
                                     <img
-                                        src={bike.images?.[0]?.startsWith('http') ? bike.images[0] : `http://localhost:8700${bike.images?.[0]}`}
+                                        src={imgUrl(bike.images?.[0])}
                                         alt={bike.name}
                                         onError={(e) => { e.target.src = `https://placehold.co/400x240?text=${bike.name}` }}
                                     />

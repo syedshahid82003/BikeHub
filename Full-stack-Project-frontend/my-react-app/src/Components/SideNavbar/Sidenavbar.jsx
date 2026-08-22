@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import "./sidenavbar.css";
-import axios from "axios";
+import API from "../../api/api";
 import { useCartWishlist } from "../../context/CartWishlistContext";
 
 function getRouteForTitle(title) {
@@ -39,7 +39,7 @@ function Sidenavbar() {
   }
 
   useEffect(() => {
-    axios.get("http://localhost:8700/api/products")
+    API.get("/api/products")
       .then((response) => {
         console.log(response.data);
         setMenuData(response.data);

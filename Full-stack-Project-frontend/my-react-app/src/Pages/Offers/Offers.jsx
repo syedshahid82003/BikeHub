@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import axios from "axios"
+import API from "../../api/api"
 import "./offers.css"
 
 function Offers() {
@@ -12,11 +12,11 @@ function Offers() {
 
     useEffect(() => {
         const url = filter === "All"
-            ? "http://localhost:8700/api/offers"
-            : `http://localhost:8700/api/offers?category=${filter}`
+            ? "/api/offers"
+            : `/api/offers?category=${filter}`
 
         setLoading(true)
-        axios.get(url)
+        API.get(url)
             .then(res => setOffers(res.data))
             .catch(err => console.error("Failed to fetch offers", err))
             .finally(() => setLoading(false))

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useParams, useNavigate } from "react-router-dom"
-import axios from "axios"
+import API, { imgUrl } from "../../api/api"
 import "./buynow.css"
 
 function BuyNow() {
@@ -25,7 +25,7 @@ function BuyNow() {
     })
 
     useEffect(() => {
-        axios.get(`http://localhost:8700/api/buybike/${id}`)
+        API.get(`/api/buybike/${id}`)
             .then(res => { setBike(res.data); setLoading(false) })
             .catch(() => setLoading(false))
     }, [id])
@@ -91,7 +91,7 @@ function BuyNow() {
                     <div className="buynow-summary">
                         <div className="buynow-summary-card">
                             <img
-                                src={bike.images?.[0]?.startsWith('http') ? bike.images[0] : `http://localhost:8700${bike.images?.[0]}`}
+                                src={imgUrl(bike.images?.[0])}
                                 alt={bike.name}
                                 onError={e => { e.target.src = `https://placehold.co/400x240?text=${bike.name}` }}
                             />
