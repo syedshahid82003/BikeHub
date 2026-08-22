@@ -28,7 +28,16 @@ app.use(cors({
     origin: function (origin, callback) {
         // Allow requests with no origin (mobile apps, curl, Postman)
         if (!origin) return callback(null, true)
+
+        // Allow localhost
+        if (origin.startsWith('http://localhost')) return callback(null, true)
+
+        // Allow ALL vercel.app domains (covers preview + production deployments)
+        if (origin.endsWith('.vercel.app')) return callback(null, true)
+
+        // Allow explicitly listed origins
         if (allowedOrigins.includes(origin)) return callback(null, true)
+
         return callback(new Error(`CORS blocked: ${origin}`))
     },
     credentials: true,
